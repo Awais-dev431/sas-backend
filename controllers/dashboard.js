@@ -5,7 +5,9 @@ const AutoSale = require("../models/AutoSale");
 const User = require("../models/User");
 
 const getDashboardStats = async (req, res) => {
-  if (!["superadmin", "admin", "qa-agent"].includes(req.user.role)) {
+  if (
+    !["superadmin", "admin", "qa-agent", "qa-manager"].includes(req.user.role)
+  ) {
     throw new UnauthorizedError(
       "Only superadmins and admins can view dashboard stats"
     );
@@ -16,12 +18,13 @@ const getDashboardStats = async (req, res) => {
   const from7Days = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const from30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-  const [sales24Hours, sales7Days, sales30Days, totalAgents] =
+  const [sales24Hours, sales7Days, sales30Days, totalAgents, totalQaAgents] =
     await Promise.all([
       Sale.countDocuments({ dateOfSale: { $gte: from24Hours } }),
       Sale.countDocuments({ dateOfSale: { $gte: from7Days } }),
       Sale.countDocuments({ dateOfSale: { $gte: from30Days } }),
       User.countDocuments({ role: "agent" }),
+      User.countDocuments({ role: "qa-agent" }),
     ]);
 
   res.status(StatusCodes.OK).json({
@@ -29,6 +32,7 @@ const getDashboardStats = async (req, res) => {
     sales7Days,
     sales30Days,
     totalAgents,
+    totalQaAgents,
   });
 };
 const getDashboardAutoSalesStats = async (req, res) => {
