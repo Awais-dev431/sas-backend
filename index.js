@@ -32,8 +32,8 @@ app.use(
 );
 app.use(helmet());
 const allowedOrigins = [
-  process.env.FRONTEND_APP_URL ||
-    "https://sales-automation-frontend.vercel.app",
+  "https://intertech-sales-crm.vercel.app",
+  process.env.FRONTEND_APP_URL,
   "http://localhost:5173", // For local development
 ];
 

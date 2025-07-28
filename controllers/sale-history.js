@@ -104,10 +104,10 @@ const fullSaleHistorySchema = Joi.object({
             "escalated"
           )
           .required(),
-        reason: Joi.string().optional(),
+        reason: Joi.string().allow("").optional(),
         rejectionReason: Joi.string().allow("").optional(),
-        notes: Joi.string().optional(),
-        nextAction: Joi.string().optional(),
+        notes: Joi.string().allow("").optional(),
+        nextAction: Joi.string().allow("").optional(),
         qualityScore: Joi.number().min(0).max(10).optional(),
         systemData: Joi.object({
           browser: Joi.string().optional(),
